@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useOutletContext, useSearchParams } from 'react-router'
 
 import { getProducts } from '@/api/browseApi'
+import NoIndex from '@/components/NoIndex'
 import ProductCard from '@/components/ProductCard'
 import RetailerFilter from '@/components/RetailerFilter'
 import { RETAILER_FILTER_VALUES } from '@/components/storePrices'
@@ -189,6 +190,8 @@ export default function BrowsePage() {
         </div>
       ) : items.length === 0 ? (
         <div className="animate-bw-fade-up flex flex-col items-start gap-1.5 border border-bw-line bg-bw-surface px-8 py-12">
+          {/* An unknown or empty category is an empty page to Google. */}
+          <NoIndex />
           <h2 className="text-xl font-normal text-bw-ink">No products found</h2>
           <p className="max-w-[44ch] text-[13px] text-bw-muted">
             {`We don't have any products loaded for ${heading} yet.`}
