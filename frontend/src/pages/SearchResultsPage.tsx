@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { getProductsPage } from '@/api/client'
 import type { Product, Retailer } from '@/api/client'
 
+import NoIndex from '@/components/NoIndex'
 import RetailerFilter from '@/components/RetailerFilter'
 import { RETAILER_FILTER_VALUES } from '@/components/storePrices'
 import SortMenu from '@/components/browse/SortMenu'
@@ -144,6 +145,9 @@ export default function SearchResultsPage() {
 
   return (
     <main className="w-full px-6 py-9 lg:px-8 xl:px-12 2xl:px-16">
+      {/* Search result pages are endless and often empty; Browse and Product
+          are the pages worth indexing. */}
+      <NoIndex />
       <div className="mx-auto w-full max-w-6xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-bw-line pb-4">
           <div>

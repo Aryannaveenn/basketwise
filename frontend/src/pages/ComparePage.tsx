@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+import NoIndex from '@/components/NoIndex'
 import { cn } from '@/lib/utils'
 import { useCart } from '@/context/useCart'
 import {
@@ -18,7 +19,18 @@ import CompareFooterActions from '@/components/compare/CompareFooterActions'
 // that it reads as a moment rather than a flash.
 const LOADER_MIN_MS = 2500
 
+// The basket lives in each visitor's own browser, so Google always sees the
+// empty state here. Keep the page out of the index.
 export default function ComparePage() {
+  return (
+    <>
+      <NoIndex />
+      <CompareContent />
+    </>
+  )
+}
+
+function CompareContent() {
   const { items } = useCart()
 
   // Keyed by product_id AND quantity -- unlike Browse's sort, every basket

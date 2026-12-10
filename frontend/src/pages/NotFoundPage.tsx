@@ -2,9 +2,13 @@ import { Link } from 'react-router'
 
 import mascot from '@/assets/mascots/mascot-paper-bag.svg'
 
+import NoIndex from '@/components/NoIndex'
+
 export default function NotFoundPage() {
   return (
     <section className="flex min-h-[calc(100svh-4rem)] w-full flex-col items-center justify-center px-6 text-center lg:px-8 xl:px-12">
+      <NoIndex />
+
       <img src={mascot} alt="" className="h-60 w-60 object-contain" />
 
       <h1 className="mt-4 text-4xl font-semibold tracking-tight text-zinc-950">

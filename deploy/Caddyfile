@@ -6,8 +6,8 @@
 		reverse_proxy api:8000
 	}
 
-	# Frontend: static files, falling back to index.html for client-side routes
-	# (/browse, /product/:id, ...).
+	# Frontend: static files, with index.html for the app's client-side routes
+	# (/browse, /product/:id, ...) and a real 404 for every other path.
 	handle {
 		root * /srv/www
 		# Vite fingerprints /assets/*, so those never change; everything else
@@ -16,8 +16,29 @@
 		@unhashed not path /assets/*
 		header @hashed Cache-Control "public, max-age=31536000, immutable"
 		header @unhashed Cache-Control "no-cache"
-		try_files {path} /index.html
-		file_server
+
+		# Known app routes (keep in step with frontend/src/App.tsx) get the app
+		# with a normal 200.
+		@app path / /browse /compare /search /account /product/*
+		handle @app {
+			rewrite * /index.html
+			file_server
+		}
+
+		# Real files (assets, icons, robots.txt) are served as they are.
+		@file file
+		handle @file {
+			file_server
+		}
+
+		# Anything else still shows the app's "Page not found" screen, but with
+		# a real 404 status, so Google stops reporting it as a "Soft 404".
+		handle {
+			rewrite * /index.html
+			file_server {
+				status 404
+			}
+		}
 	}
 
 	header {

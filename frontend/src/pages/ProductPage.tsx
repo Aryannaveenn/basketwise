@@ -9,6 +9,7 @@ import type { Offer, ProductDetail, Retailer } from '@/api/client'
 import productDefault from '@/assets/product_card/product_default.png'
 
 import OptionCard from '@/components/compare/OptionCard'
+import NoIndex from '@/components/NoIndex'
 import PriceHistoryPanel from '@/components/PriceHistoryPanel'
 import OfferImageLink from '@/components/product/OfferImageLink'
 import PriceTrendChart from '@/components/product/PriceTrendChart'
@@ -90,6 +91,7 @@ export default function ProductPage() {
   if (!product) {
     return (
       <main className="mx-auto w-full max-w-6xl px-6 py-10 lg:px-8">
+        <NoIndex />
         <h1 className="text-2xl text-bw-ink">Product not found</h1>
       </main>
     )
